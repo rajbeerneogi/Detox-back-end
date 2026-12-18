@@ -21,11 +21,10 @@ app.add_middleware(
         "http://localhost:5173",
         "https://detox-front-end-hz46.vercel.app/"
     ],
-    allow_credentials=True,
+ allow_origin_regex=r"https://detox-front-end-hz46-.*\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 ALLOWED_TYPES = {"image/jpeg", "image/png"}
 MAX_FILE_SIZE = 10 * 1024 * 1024
 MAX_IMAGE_PIXELS = 20_000_000
