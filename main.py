@@ -19,7 +19,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://detox-front-end-hz46-7t0jtfc47-rajbeerneogis-projects.vercel.app/"
+        "https://detox-front-end-hz46.vercel.app/"
     ],
     allow_credentials=True,
     allow_methods=["*"],
