@@ -21,7 +21,10 @@ app.add_middleware(
         "http://localhost:5173",
         "https://detox-front-end-hz46.vercel.app/"
     ],
- allow_origin_regex=r"https://detox-front-end-hz46-.*\.vercel\.app",
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_origin_regex=r"https://detox-front-end-hz46(-.*)?\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
