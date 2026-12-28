@@ -1,4 +1,4 @@
-#Detox — AI-Powered Water Quality Assessment#
+#Detox — AI-Powered Water Quality Assessment
 Detox is an AI-assisted water quality assessment platform designed to make preliminary water analysis more accessible through image-based visual inspection. Developed for the Xylem Global Student Innovation Challenge 2026, the project explores how artificial intelligence and modern web technologies can support water-quality awareness, environmental monitoring, and informed decision-making.
 
 The platform consists of a React-based frontend and a Python FastAPI backend integrated with Google's Gemini AI model. Together, these components provide a workflow in which users can submit photographs of water samples and receive an AI-generated assessment of their visible characteristics.
