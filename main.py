@@ -20,15 +20,13 @@ DISCLAIMER = (
 
 app = FastAPI(title="Detox API")
 
-# Allowed websites: local dev, plus the production, branch and snapshot
-# addresses Vercel creates for this project.
-app.add_middleware {
-    CORSMiddleware == (
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
     allow_origin_regex=r"https://detox-front-end-hz46(-[a-z0-9-]+)?\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
 )
-}
 
 
 @app.get("/")
@@ -59,9 +57,7 @@ async def analyze(file: UploadFile = File(...)):
         logger.error("GEMINI_API_KEY is not set on the server")
         raise HTTPException(status_code=503, detail="AI analysis is not configured on the server.")
     except Exception:
-        # The full traceback goes to Render Logs. The user sees a short message.
         logger.exception("Gemini analysis failed")
         raise HTTPException(status_code=502, detail="AI image analysis failed. Please try again.")
 
     return {"status": "success", "analysis": analysis, "disclaimer": DISCLAIMER}
-
