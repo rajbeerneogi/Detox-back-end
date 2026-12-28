@@ -24,7 +24,6 @@ app = FastAPI(title="Detox API")
 # addresses Vercel creates for this project.
 app.add_middleware {
     CORSMiddleware = (
-    allow_origins=["http://localhost:5173"],
     allow_origin_regex=r"https://detox-front-end-hz46(-[a-z0-9-]+)?\.vercel\.app",
     allow_methods=["*"],
     allow_headers=["*"],
